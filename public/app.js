@@ -225,15 +225,15 @@ async function loadModel() {
 function drawModel() {
   const v = modelView, active = v.providers.find(p => p.id === v.active);
   $('modelCurrent').innerHTML = '';
-  $('modelCurrent').append('Using ', Object.assign(document.createElement('b'), { textContent: `${active?.name || v.active} · ${v.model}` }), active?.builtIn ? ' (included)' : ' (your key)');
+  $('modelCurrent').append('Using ', Object.assign(document.createElement('b'), { textContent: `${active?.name || v.active} · ${v.model}` }), active?.builtIn ? ' (included)' : active?.signIn ? ' (your account)' : ' (your key)');
   const box = $('providers'); box.replaceChildren();
   for (const p of v.providers) {
     const b = el('button', `provider${p.id === v.active ? ' on' : ''}`);
     b.type = 'button';
     const img = el('img'); img.src = p.icon; img.alt = '';
-    b.append(img, el('span', '', p.name), el('small', '', p.id === v.active ? 'In use' : p.builtIn ? 'Included' : p.connected ? 'Connected' : 'Add key'));
-    b.onclick = () => p.connected ? choose({ active: p.id }) : openKeyForm(p);
-    if (p.connected && !p.builtIn) b.oncontextmenu = event => { event.preventDefault(); if (confirm(`Remove your ${p.name} key from this phone?`)) api(`api/model/key?id=${p.id}`, { method: 'DELETE' }).then(d => { modelView = d; drawModel(); loadModelList(); }); };
+    b.append(img, el('span', '', p.name), el('small', '', p.id === v.active ? 'In use' : p.builtIn ? 'Included' : p.connected ? 'Connected' : p.signIn ? 'Sign in' : 'Add key'));
+    b.onclick = () => p.connected ? choose({ active: p.id }) : p.signIn ? startSignIn(p) : openKeyForm(p);
+    if (p.connected && !p.builtIn) b.oncontextmenu = event => { event.preventDefault(); if (confirm(p.signIn ? `Sign out of ${p.name} on this phone?` : `Remove your ${p.name} key from this phone?`)) api(`api/model/key?id=${p.id}`, { method: 'DELETE' }).then(d => { modelView = d; drawModel(); loadModelList(); }); };
     box.append(b);
   }
   const opts = $('effortOptions'); opts.replaceChildren();
@@ -272,6 +272,30 @@ $('keyForm').addEventListener('submit', async event => {
     modelView = d; await choose({ active: keyFor.id }); keyFor = null;
   } catch (e) { modelNote(e.message); }
 });
+
+// Sign-in providers (Grok Build): the server starts a device-code login; open the link anywhere and confirm the code.
+let signInTimer = null;
+function stopSignIn() { clearTimeout(signInTimer); signInTimer = null; $('signinBox').hidden = true; }
+async function startSignIn(p) {
+  stopSignIn(); $('keyForm').hidden = true;
+  modelNote('Starting sign-in…');
+  try {
+    const { url, code } = await api('api/model/signin', { method: 'POST', body: JSON.stringify({ id: p.id }) });
+    $('signinTitle').textContent = `Sign in to ${p.name}`;
+    $('signinLink').href = url; $('signinCode').textContent = code;
+    $('signinBox').hidden = false; modelNote('');
+    const poll = async () => {
+      try {
+        const s = await api('api/model/signin');
+        if (s.state === 'done') { stopSignIn(); modelView = s.view; await choose({ active: p.id }); loadModelList(); modelNote(s.email ? `Signed in as ${s.email}.` : 'Signed in.'); return; }
+        if (s.state === 'failed') { stopSignIn(); modelNote(s.error || 'Sign-in did not finish.'); return; }
+      } catch (e) { modelNote(e.message); }
+      signInTimer = setTimeout(poll, 3000);
+    };
+    signInTimer = setTimeout(poll, 3000);
+  } catch (e) { modelNote(e.message); }
+}
+$('signinCancel').onclick = () => { stopSignIn(); modelNote(''); };
 
 // ---------- schedules ----------
 const api = (url, options = {}) => fetch(url, { headers: { 'content-type': 'application/json' }, ...options }).then(async r => { const data = await r.json().catch(() => ({})); if (!r.ok) throw new Error(data.error || 'Request failed'); return data; });

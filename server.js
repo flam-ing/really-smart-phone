@@ -123,6 +123,8 @@ async function handle(req, res) {
     if (req.method === 'POST' && route === '/api/model') { const body = await readJson(req); models.choose(seat, body); return send(res, 200, models.view(seat)); }
     if (req.method === 'GET' && route === '/api/model/models') return send(res, 200, { models: await models.listModels(seat, url.searchParams.get('id')) });
     if (req.method === 'POST' && route === '/api/model/key') { const body = await readJson(req); const r = await models.connect(seat, body.id, body.apiKey); return send(res, 200, { ...models.view(seat), models: r.models }); }
+    if (req.method === 'POST' && route === '/api/model/signin') { const body = await readJson(req); return send(res, 200, await models.signIn(seat, body.id)); }
+    if (req.method === 'GET' && route === '/api/model/signin') return send(res, 200, { ...models.signInStatus(seat), view: models.view(seat) });
     if (req.method === 'DELETE' && route === '/api/model/key') { models.disconnect(seat, url.searchParams.get('id')); return send(res, 200, models.view(seat)); }
     if (req.method === 'GET' && route === '/api/usage') return send(res, 200, agents.usage());
     if (req.method === 'GET' && route === '/api/chat') return send(res, 200, { messages: agents.history(seat) });

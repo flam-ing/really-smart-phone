@@ -123,6 +123,8 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
 .key-actions { display: flex; gap: 6px; }
 .key-actions button { flex: 1; border: 0; border-radius: 9px; padding: 8px 0; font-size: 12px; font-weight: 600; cursor: pointer; background: #eceef1; }
 .key-actions button[type="submit"] { background: var(--meta); color: #fff; }
+.signin-link { display: block; padding: 9px 0; border-radius: 9px; background: var(--meta); color: #fff; text-align: center; font-size: 13px; font-weight: 600; text-decoration: none; }
+.signin-code { font: 600 20px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-align: center; padding: 4px 0; }
 .key-note, .model-note { margin: 0; font-size: 11px; color: var(--muted); }
 .schedules { overflow: auto; flex: 1; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
 .views { display: flex; gap: 4px; padding: 8px 14px 0; }
