@@ -13,7 +13,7 @@ const FLAG_ONGOING = 0x2, FLAG_FOREGROUND = 0x40, FLAG_GROUP_SUMMARY = 0x200;
 const APP_NAMES = {
   'com.kakao.talk': 'KakaoTalk', 'com.whatsapp': 'WhatsApp', 'com.instagram.android': 'Instagram', 'com.instagram.barcelona': 'Threads',
   'com.facebook.katana': 'Facebook', 'com.towneers.www': 'Karrot', 'com.android.chrome': 'Chrome', 'com.google.android.apps.photos': 'Photos',
-  'com.android.calendar': 'Calendar', 'com.android.shell': 'Real Smart Phone',
+  'com.android.calendar': 'Calendar', 'com.android.shell': 'A Really Smart Phone',
 };
 
 /** Parse `dumpsys notification --noredact` into active, user-facing notifications. */

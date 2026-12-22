@@ -1,5 +1,5 @@
 [Unit]
-Description=Real Smart Phone (per-seat Android with AI)
+Description=A Really Smart Phone (per-seat Android with AI)
 After=network.target docker.service
 Requires=docker.service
 

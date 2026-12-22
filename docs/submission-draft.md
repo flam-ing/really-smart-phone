@@ -1,7 +1,7 @@
 # Real Smart Phone — hackathon submission draft
 
 Track: Indie Developer · Theme: Build for Your World
-Demo: https://mobile.ai-ing.org (closed beta, invite link) · Code: https://github.com/flam-ing/real-smart-phone
+Demo: https://mobile.ai-ing.org (closed beta, invite link) · Code: https://github.com/flam-ing/really-smart-phone
 
 ## One line
 

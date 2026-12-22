@@ -1,5 +1,5 @@
 'use strict';
-// Real Smart Phone: each seat number gets its own Android phone in the cloud, with an AI that can operate it.
+// A Really Smart Phone: each seat number gets its own Android phone in the cloud, with an AI that can operate it.
 // Closed beta: an invite link carries a signed token naming the tester's phone; accounts come later.
 const http = require('http');
 const fs = require('fs');
@@ -193,4 +193,4 @@ function connect(ws, n) {
   ws.on('close', () => { clearInterval(timer); clearTimeout(retry); device.removeClient(ws); });
 }
 
-server.listen(PORT, '127.0.0.1', () => console.log(`Real Smart Phone on 127.0.0.1:${PORT}${BASE}/`));
+server.listen(PORT, '127.0.0.1', () => console.log(`A Really Smart Phone on 127.0.0.1:${PORT}${BASE}/`));

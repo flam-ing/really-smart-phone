@@ -14,7 +14,7 @@ import sys
 import time
 
 # The Android Camera app closes at once on these phones (no camera device). The dock's Camera is a shortcut to
-# Real Smart Phone's camera page instead, which shows the viewer's real camera live (see camera.js).
+# A Really Smart Phone's camera page instead, which shows the viewer's real camera live (see camera.js).
 DOCK = ["com.android.chrome", "CAMERA", "com.android.vending", "com.android.calendar"]
 HOME = [
     "com.facebook.katana", "com.instagram.android", "com.instagram.barcelona", "com.whatsapp",

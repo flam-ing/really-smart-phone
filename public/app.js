@@ -400,7 +400,7 @@ async function pushState() {
 }
 bell.onclick = async () => {
   try {
-    if (isIos && !standalone) return note('On iPhone: tap Share, then Add to Home Screen. Open Real Smart Phone from the home screen and tap the bell again.');
+    if (isIos && !standalone) return note('On iPhone: tap Share, then Add to Home Screen. Open A Really Smart Phone from the home screen and tap the bell again.');
     if (!('serviceWorker' in navigator) || !('PushManager' in window)) return note('This browser cannot receive notifications.');
     const reg = await pushState();
     const current = await reg.pushManager.getSubscription();

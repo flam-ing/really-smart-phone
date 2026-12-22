@@ -14,7 +14,7 @@ import os, sys, time, shlex
 import oci
 
 INSTANCE = "ocid1.instance.oc1.ap-chuncheon-1.an4w4ljrwkpsmvqcmum7lpwypvwyqoblrctwiuhzpeqcv4wxximh53fk3cra"
-REPO = "https://raw.githubusercontent.com/flam-ing/real-smart-phone"
+REPO = "https://raw.githubusercontent.com/flam-ing/really-smart-phone"
 APP = "/opt/real-smart-phone"
 
 
