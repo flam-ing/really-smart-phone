@@ -68,7 +68,7 @@ function createCamera({ dataDir, deviceFor }) {
   /** The current frame goes into the phone's gallery. */
   async function shoot(n) {
     const s = of(n);
-    if (!s.frame || Date.now() - s.at > 5000) throw Object.assign(new Error('No live picture. Open Real Smart Phone on your device and allow the camera.'), { status: 409 });
+    if (!s.frame || Date.now() - s.at > 5000) throw Object.assign(new Error('No live picture. Open A Really Smart Phone on your device and allow the camera.'), { status: 409 });
     const name = `IMG_${new Date().toISOString().replace(/\D/g, '').slice(0, 14)}.jpg`;
     const temp = path.join(os.tmpdir(), `rsp-${n}-${name}`);
     fs.writeFileSync(temp, s.frame, { mode: 0o600 });

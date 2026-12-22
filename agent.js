@@ -206,7 +206,7 @@ function createAgents({ dataDir, deviceFor, ensureSeat, addSchedule, notify = as
         if (action.type === 'ask_user') {
           const question = String(action.question || decision.say || 'Please take over.').slice(0, 300);
           // Nobody is watching a scheduled run: ask through a push notification and end the run.
-          if (source === 'schedule') { notify(n, { title: 'Real Smart Phone · AI needs you', body: question, tag: `${n}:ai` }).catch(() => {}); answer = question; break; }
+          if (source === 'schedule') { notify(n, { title: 'A Really Smart Phone · AI needs you', body: question, tag: `${n}:ai` }).catch(() => {}); answer = question; break; }
           addMessage(n, 'assistant', question, { handoff: true });
           announce(n, { running: true, waiting: true, step, text: question });
           const resumed = await new Promise(resolve => { job.resume = () => resolve(true); setTimeout(() => resolve(false), HANDOFF_MS); });

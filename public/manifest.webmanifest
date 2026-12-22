@@ -1,6 +1,6 @@
 {
-  "name": "Real Smart Phone",
-  "short_name": "Real Smart Phone",
+  "name": "A Really Smart Phone",
+  "short_name": "A Really Smart Phone",
   "description": "Your own Android phone in the cloud, operated by AI.",
   "start_url": "/",
   "scope": "/",

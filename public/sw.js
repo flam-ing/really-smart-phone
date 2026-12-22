@@ -5,7 +5,7 @@ self.addEventListener('activate', event => event.waitUntil(self.clients.claim())
 self.addEventListener('push', event => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch {}
-  event.waitUntil(self.registration.showNotification(data.title || 'Real Smart Phone', {
+  event.waitUntil(self.registration.showNotification(data.title || 'A Really Smart Phone', {
     body: data.body || '', tag: data.tag, renotify: Boolean(data.tag),
     icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: self.registration.scope },
   }));
